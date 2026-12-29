@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06152b">
+<title>Free With The Sea</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+:root{--bg:#040e21;--bg2:#091e3a;--sea:#8de5e0;--sky:#83bff4;--ink:#edf7ff;--muted:#a8bfd2;--line:rgba(173,218,239,.13);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--sans);background:radial-gradient(ellipse at 18% 8%,#102b4a 0%,transparent 36%),radial-gradient(ellipse at 82% 55%,#0b2944 0%,transparent 34%),linear-gradient(145deg,var(--bg),var(--bg2));overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-25%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 35% 40%,rgba(91,185,205,.10),transparent 28%),radial-gradient(ellipse at 70% 70%,rgba(82,139,204,.10),transparent 25%);filter:blur(38px);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5%,3%) scale(1.08)}}
+header{width:min(1120px,calc(100% - 42px));margin:auto;padding:24px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#b9dce8}
+.lang{display:flex;gap:6px;align-items:center}
+button,select,input,textarea{font:inherit}
+.lang button,.tab,.quiet-btn{background:transparent;color:var(--muted);border:0;cursor:pointer}
+.lang button{font-size:11px;letter-spacing:.12em;padding:8px}
+.lang button.active{color:var(--sea)}
+.hero{width:min(1120px,calc(100% - 42px));margin:0 auto;padding:72px 0 44px;min-height:300px;display:flex;align-items:flex-start}
+.hero h1{font:500 clamp(3.3rem,8.5vw,7.3rem)/.86 var(--serif);letter-spacing:-.045em;max-width:900px;margin:0;color:#eaf8ff;transition:opacity .12s linear,transform .12s linear}
+.hero h1 span{color:var(--sea);font-style:italic}
+main{width:min(940px,calc(100% - 42px));margin:0 auto 90px}
+.tabs{display:flex;gap:clamp(14px,4vw,42px);flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 0 15px;margin-bottom:32px}
+.tab{font-size:12px;letter-spacing:.09em;text-transform:uppercase;padding:8px 0;position:relative}
+.tab.active{color:var(--sea)}
+.tab.active:after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:2px;background:var(--sea);border-radius:3px}
+.view{display:none;animation:appear .45s ease}
+.view.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.intro{font:400 2rem/1.1 var(--serif);color:#dff4fb;margin:0 0 12px}
+.sub{color:var(--muted);font-size:13px;line-height:1.8;max-width:680px}
+.center{text-align:center}
+.breath-layout{display:grid;grid-template-columns:minmax(220px,1fr) minmax(240px,1fr);align-items:center;gap:30px;margin-top:28px}
+.wave-wrap{display:grid;place-items:center;min-height:300px;position:relative}
+.wave{width:min(245px,65vw);aspect-ratio:1;border-radius:43% 57% 60% 40% / 42% 43% 57% 58%;background:linear-gradient(145deg,rgba(141,229,224,.9),rgba(93,164,225,.82));filter:blur(.2px);box-shadow:0 0 45px rgba(104,207,222,.22),inset -18px -22px 45px rgba(20,76,131,.28);transition:transform 1s ease,border-radius 1s ease}
+.wave.inhale{transform:scale(1.12);border-radius:56% 44% 40% 60% / 55% 57% 43% 45%}
+.wave.hold{transform:scale(1.12);border-radius:50% 50% 48% 52% / 46% 53% 47% 54%}
+.wave.exhale{transform:scale(.78);border-radius:60% 40% 56% 44% / 45% 58% 42% 55%}
+.phase{position:absolute;text-align:center;font:500 2.4rem var(--serif);color:#08213b;text-shadow:0 1px rgba(255,255,255,.25)}
+.phase small{display:block;font:600 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-top:3px}
+.controls{display:flex;flex-direction:column;gap:18px}
+.field-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:9px}
+select,input,textarea{width:100%;border:1px solid var(--line);border-radius:14px;background:rgba(5,19,39,.55);color:var(--ink);padding:13px 14px;outline:none}
+select:focus,input:focus,textarea:focus{border-color:rgba(141,229,224,.55)}
+.primary{border:0;border-radius:30px;padding:14px 23px;background:linear-gradient(100deg,#8de5e0,#8ac7ed);color:#09223b;font-weight:700;cursor:pointer;letter-spacing:.04em}
+.secondary{border:1px solid var(--line);border-radius:30px;padding:12px 20px;background:transparent;color:var(--ink);cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:11px;line-height:1.7;color:#91aabd}
+.section-line{height:1px;background:var(--line);margin:28px 0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}
+.full{grid-column:1/-1}
+.statline{display:flex;gap:30px;flex-wrap:wrap;margin:20px 0 25px}
+.stat strong{display:block;font:500 2rem var(--serif);color:var(--sea)}
+.stat span{font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:12px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td{color:#dcecf5}
+.action-link{background:none;border:0;color:var(--sea);cursor:pointer;padding:4px}
+.empty{padding:24px 0;color:var(--muted);font:italic 1.4rem var(--serif)}
+.spot-list{display:grid;gap:22px;margin-top:24px}
+.spot{padding:0 0 20px;border-bottom:1px solid var(--line)}
+.spot h3{font:500 1.7rem var(--serif);margin:0 0 5px;color:#dff4fb}
+.spot p{margin:0;color:var(--muted);font-size:12px;line-height:1.8;max-width:720px}
+.safety{margin:70px auto 0;max-width:720px;text-align:center;color:#8faabd;font-size:10px;line-height:1.8;letter-spacing:.025em}
+.admin-trigger{position:fixed;right:17px;bottom:14px;background:rgba(5,17,34,.7);border:1px solid var(--line);border-radius:20px;padding:7px 11px;color:#8ba8ba;font-size:10px;cursor:pointer;z-index:5}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,7,18,.78);display:none;place-items:center;padding:18px;z-index:10}
+.modal-backdrop.open{display:grid}
+.modal{width:min(560px,100%);padding:25px;border:1px solid var(--line);border-radius:22px;background:#0a1d35;box-shadow:0 20px 80px #0008}
+.modal h2{font:500 2rem var(--serif);margin:0 0 8px}
+.modal textarea{min-height:130px;resize:vertical;line-height:1.6}
+.modal select{margin:12px 0}
+.desc{color:#9db7c8;font-size:12px;line-height:1.8;margin:18px 0 0;white-space:pre-wrap}
+@media(max-width:650px){.hero{padding-top:55px;min-height:260px}.breath-layout{grid-template-columns:1fr;gap:0}.wave-wrap{min-height:265px}.controls{max-width:440px;margin:auto;width:100%}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.tabs{gap:18px}.tab{font-size:10px}}
+
+    .mode-btn{font:inherit;color:var(--muted);background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:999px;padding:10px 16px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .mode-btn.active{color:var(--text);background:rgba(95,190,220,.14);border-color:rgba(95,190,220,.55)}
+    #apneaLevelContent table th,#apneaLevelContent table td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--border);font-size:.92rem}
+    #apneaLevelContent table th{color:var(--muted);font-weight:500}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Free With The Sea</div>
+  <div class="lang" aria-label="Language"><button id="enBtn" class="active" type="button">EN</button><span class="note">/</span><button id="esBtn" type="button">ES</button></div>
+</header>
+<section class="hero" aria-label="Welcome">
+  <h1 id="heroTitle">Calm Your Body,<br><span>Calm Your Mind</span></h1>
+</section>
+<main>
+  <nav class="tabs" aria-label="Main navigation">
+    <button class="tab active" data-view="breath" data-en="Breathwork" data-es="Respiración">Breathwork</button>
+    <button class="tab" data-view="log" data-en="Dive Log" data-es="Bitácora">Dive Log</button>
+    <button class="tab" data-view="gear" data-en="Gear & Spots" data-es="Equipo y lugares">Gear & Spots</button>
+  </nav>
+
+  <section class="view active" id="breath">
+    <h2 class="intro" data-en="Find a slower rhythm." data-es="Encuentra un ritmo más tranquilo.">Find a slower rhythm.</h2>
+    <p class="sub" data-en="Choose a gentle breathing rhythm for relaxation on dry land. Keep every breath comfortable; stop if you feel dizzy, uncomfortable or light-headed." data-es="Elige un ritmo de respiración suave para relajarte en tierra firme. Respira cómodamente y detente si sientes mareo o incomodidad.">Choose a gentle breathing rhythm for relaxation on dry land. Keep every breath comfortable; stop if you feel dizzy, uncomfortable or light-headed.</p>
+    <div class="breath-layout">
+      <div class="wave-wrap"><div class="wave" id="wave"></div><div class="phase" id="phase">Ready<small id="countdown">Begin when ready</small></div></div>
+      <div class="controls">
+        <div><label class="field-label" for="breathMode" data-en="Breathing mode" data-es="Modo de respiración">Breathing mode</label><select id="breathMode"><option value="478">4–7–8</option><option value="tidal">Tidal</option><option value="box">Box breathing</option><option value="cyclic">Cyclic</option><option value="21">2:1 breathing</option></select></div>
+        <div><label class="field-label" for="cycles" data-en="Number of cycles" data-es="Número de ciclos">Number of cycles</label><select id="cycles"><option value="4">4 cycles</option><option value="6">6 cycles</option><option value="8">8 cycles</option></select></div>
+        <div class="row"><button class="primary" id="startBreath" type="button">Begin breathing</button><button class="secondary" id="stopBreath" type="button">Stop</button></div>
+        <p class="note" data-en="The guide is optional. Never use breath-hold exercises in water, before a dive, or as a way to test your limits. Normal, comfortable breathing is always okay." data-es="La guía es opcional. Nunca hagas ejercicios de retención de aire en el agua, antes de bucear ni para probar tus límites. Respirar con normalidad y comodidad siempre está bien.">The guide is optional. Never use breath-hold exercises in water, before a dive, or as a way to test your limits. Normal, comfortable breathing is always okay.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="log">
+    <h2 class="intro" data-en="Keep the memories, not the pressure." data-es="Guarda los recuerdos, no la presión.">Keep the memories, not the pressure.</h2>
+    <p class="sub" data-en="A personal record of past sessions and ocean memories. Log only completed activities; this is not a plan or target for future dives." data-es="Un registro personal de sesiones pasadas y recuerdos del océano. Registra solo actividades ya realizadas; esto no es un plan ni una meta para futuras inmersiones.">A personal record of past sessions and ocean memories. Log only completed activities; this is not a plan or target for future dives.</p>
+    <div class="statline">
+      <div class="stat"><strong id="totalDives">0</strong><span data-en="Logged entries" data-es="Registros">Logged entries</span></div>
+      <div class="stat"><strong id="maxDepth">—</strong><span data-en="Deepest recorded (m)" data-es="Mayor profundidad registrada (m)">Deepest recorded (m)</span></div>
+      <div class="stat"><strong id="longestHold">—</strong><span data-en="Longest recorded (mm:ss)" data-es="Mayor tiempo registrado (mm:ss)">Longest recorded (mm:ss)</span></div>
+    </div>
+    <div class="section-line"></div>
+    <h2 class="intro" style="font-size:1.7rem" data-en="Add a past entry" data-es="Añadir un registro pasado">Add a past entry</h2>
+    <form id="logForm">
+      <div class="form-grid">
+        <div><label class="field-label" for="dDate" data-en="Date" data-es="Fecha">Date</label><input id="dDate" type="date" required></div>
+        <div><label class="field-label" for="dSpot" data-en="Spot / location" data-es="Lugar">Spot / location</label><input id="dSpot" maxlength="80" placeholder="e.g. Coastal trip" required></div>
+        <div><label class="field-label" for="dDepth" data-en="Recorded depth (m)" data-es="Profundidad registrada (m)">Recorded depth (m)</label><input id="dDepth" type="number" min="0" max="200" step=".1" placeholder="Optional"></div>
+        <div><label class="field-label" for="dTime" data-en="Recorded time (mm:ss)" data-es="Tiempo registrado (mm:ss)">Recorded time (mm:ss)</label><input id="dTime" placeholder="e.g. 01:20" pattern="[0-9]{1,3}:[0-5][0-9]"></div>
+        <div><label class="field-label" for="dDiscipline" data-en="Discipline" data-es="Disciplina">Discipline</label><select id="dDiscipline"><option>CWT</option><option>FIM</option><option>CNF</option><option>STA</option><option>Other</option></select></div>
+        <div class="full"><label class="field-label" for="dNotes" data-en="Notes" data-es="Notas">Notes</label><textarea id="dNotes" rows="2" maxlength="500" placeholder="A memory from the day…"></textarea></div>
+      </div>
+      <button class="primary" type="submit" data-en="Save past entry" data-es="Guardar registro">Save past entry</button>
+    </form>
+    <div class="row" style="justify-content:space-between;margin-top:28px"><h2 class="intro" style="font-size:1.7rem;margin:0" data-en="Your logbook" data-es="Tu bitácora">Your logbook</h2><button class="secondary" id="exportCsv" type="button">Export CSV</button></div>
+    <div id="logEntries"></div>
+  </section>
+
+  <section class="view" id="gear">
+    <h2 class="intro" data-en="Respect the ocean." data-es="Respeta el océano.">Respect the ocean.</h2>
+    <p class="sub" data-en="A little field notebook for learning about the coast, equipment terminology, and responsible ocean stewardship. Equipment setup and weighting are intentionally left to qualified, in-person instruction." data-es="Un pequeño cuaderno para aprender sobre la costa, términos de equipo y cuidado responsable del océano. La configuración del equipo y el lastre deben quedar en manos de formación presencial cualificada.">A little field notebook for learning about the coast, equipment terminology, and responsible ocean stewardship. Equipment setup and weighting are intentionally left to qualified, in-person instruction.</p>
+    <div class="section-line"></div>
+    <h2 class="intro" style="font-size:1.8rem" data-en="Gear notes" data-es="Notas sobre el equipo">Gear notes</h2>
+    <div class="spot-list">
+      <article class="spot"><h3 data-en="Wetsuit" data-es="Traje de neopreno">Wetsuit</h3><p data-en="Wetsuits provide thermal protection. Thickness and fit depend on water conditions and individual needs; ask a qualified dive professional for equipment guidance." data-es="Los trajes de neopreno ofrecen protección térmica. El grosor y el ajuste dependen de las condiciones del agua y de cada persona; consulta a un profesional cualificado.">Wetsuits provide thermal protection. Thickness and fit depend on water conditions and individual needs; ask a qualified dive professional for equipment guidance.</p></article>
+      <article class="spot"><h3 data-en="Buoyancy and weights" data-es="Flotabilidad y lastre">Buoyancy and weights</h3><p data-en="Buoyancy changes with the suit, body position, depth, and water conditions. Incorrect weighting can be dangerous. There is no universal weight formula; never use an online estimate to set dive weights." data-es="La flotabilidad cambia según el traje, la posición corporal, la profundidad y las condiciones del agua. Un lastre incorrecto puede ser peligroso. No existe una fórmula universal; nunca uses una estimación en línea para determinar el lastre.">Buoyancy changes with the suit, body position, depth, and water conditions. Incorrect weighting can be dangerous. There is no universal weight formula; never use an online estimate to set dive weights.</p></article>
+    </div>
+    <div class="section-line"></div>
+    <h2 class="intro" style="font-size:1.8rem" data-en="Baja California — coastal notebook" data-es="Baja California — cuaderno costero">Baja California — coastal notebook</h2>
+    <div class="spot-list">
+      <article class="spot"><h3>Punta Banda &amp; La Bufadora</h3><p data-en="A rugged coastal landscape south of Ensenada, known for its headland and marine scenery. Conditions can change quickly; enjoy the coastline from safe, permitted viewpoints." data-es="Un paisaje costero escarpado al sur de Ensenada, conocido por su cabo y sus paisajes marinos. Las condiciones pueden cambiar rápidamente; disfruta la costa desde miradores seguros y permitidos.">A rugged coastal landscape south of Ensenada, known for its headland and marine scenery. Conditions can change quickly; enjoy the coastline from safe, permitted viewpoints.</p></article>
+      <article class="spot"><h3>Isla Todos Santos</h3><p data-en="Offshore islands with striking Pacific scenery and sensitive marine habitats. Access and conditions are specialized; learn about the area through conservation and local maritime information." data-es="Islas mar adentro con paisajes impresionantes del Pacífico y hábitats marinos sensibles. El acceso y las condiciones requieren conocimientos especializados; aprende sobre la zona mediante información local y de conservación.">Offshore islands with striking Pacific scenery and sensitive marine habitats. Access and conditions are specialized; learn about the area through conservation and local maritime information.</p></article>
+      <article class="spot"><h3>Bahía de Todos Santos</h3><p data-en="The bay around Ensenada is an active coastal environment shaped by wind, swell, currents, and marine traffic. Check official local advisories before any shoreline visit." data-es="La bahía alrededor de Ensenada es un entorno costero activo, influido por el viento, el oleaje, las corrientes y el tráfico marítimo. Consulta avisos oficiales locales antes de visitar la costa.">The bay around Ensenada is an active coastal environment shaped by wind, swell, currents, and marine traffic. Check official local advisories before any shoreline visit.</p></article>
+    </div>
+  </section>
+  <p class="safety" data-en="For calm breathing, stay on dry land and sit or lie comfortably. Never hyperventilate. Never practice breath-holding in water or alone. Freediving requires qualified training, close buddy supervision, and conservative safety practices." data-es="Para respirar con calma, permanece en tierra firme y siéntate o recuéstate cómodamente. Nunca hiperventiles. Nunca practiques retención de aire en el agua ni a solas. La apnea requiere formación cualificada, supervisión cercana de un compañero y prácticas prudentes de seguridad.">For calm breathing, stay on dry land and sit or lie comfortably. Never hyperventilate. Never practice breath-holding in water or alone. Freediving requires qualified training, close buddy supervision, and conservative safety practices.</p>
+</main>
+
+<button class="admin-trigger" id="adminOpen" type="button">· admin ·</button>
+<div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="modal">
+    <h2 id="adminTitle">Page notes</h2>
+    <p class="note">Write a short description for the whole app or for an individual section. It is saved only in this browser.</p>
+    <label class="field-label" for="adminSection">Description location</label>
+    <select id="adminSection"><option value="global">Whole app</option><option value="breath">Breathwork</option><option value="log">Dive Log</option><option value="gear">Gear & Spots</option></select>
+    <textarea id="adminText" placeholder="Write a description…"></textarea>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="secondary" id="adminClose" type="button">Close</button><button class="primary" id="adminSave" type="button">Save description</button></div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let language='en', timer=null, audioCtx=null, log=JSON.parse(localStorage.getItem('fwts_log')||'[]'), descriptions=JSON.parse(localStorage.getItem('fwts_descriptions')||'{}');
+const translations={en:{ready:'Ready',begin:'Begin when ready',inhale:'Inhale',hold:'Hold gently',exhale:'Exhale',cycle:'Cycle',done:'Complete',start:'Begin breathing'},es:{ready:'Listo',begin:'Comienza cuando quieras',inhale:'Inhala',hold:'Pausa suave',exhale:'Exhala',cycle:'Ciclo',done:'Completado',start:'Comenzar'}};
+function setLanguage(lang){language=lang;document.documentElement.lang=lang;$('#enBtn').classList.toggle('active',lang==='en');$('#esBtn').classList.toggle('active',lang==='es');$$('[data-'+lang+']').forEach(el=>el.textContent=el.dataset[lang]);$('#startBreath').textContent=translations[lang].start;renderLog();renderDescription()}
+$('#enBtn').onclick=()=>setLanguage('en');$('#esBtn').onclick=()=>setLanguage('es');
+$$('.tab').forEach(btn=>btn.addEventListener('click',()=>{ $$('.tab').forEach(b=>b.classList.toggle('active',b===btn)); $$('.view').forEach(v=>v.classList.toggle('active',v.id===btn.dataset.view));renderDescription(); }));
+window.addEventListener('scroll',()=>{let h=$('#heroTitle'),p=Math.min(window.scrollY/360,1);h.style.opacity=String(1-p);h.style.transform=`translateY(${-p*55}px) scale(${1-p*.1})`},{passive:true});
+function chime(freq=520){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(freq*.72,audioCtx.currentTime+1.7);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+.035);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+2.1);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+2.15)}catch(e){}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let stopToken=0;
+const breathingModes={
+ '478':[['inhale',4],['hold',7],['exhale',8]],
+ tidal:[['inhale',4],['exhale',4]],
+ box:[['inhale',3],['hold',2],['exhale',3],['hold',2]],
+ cyclic:[['inhale',3],['exhale',3]],
+ '21':[['inhale',2],['exhale',4]]
+};
+async function startBreathing(){stopBreathing();let token=stopToken,cycles=+$('#cycles').value,seq=breathingModes[$('#breathMode').value]||breathingModes.tidal;$('#startBreath').disabled=true;
+for(let c=1;c<=cycles&&token===stopToken;c++){for(let [phase,duration] of seq){if(token!==stopToken)break;$('#wave').className='wave '+phase;$('#phase').firstChild.textContent=translations[language][phase];$('#countdown').textContent=`${translations[language].cycle} ${c} / ${cycles}`;chime(phase==='inhale'?440:phase==='hold'?520:390);for(let n=duration;n>0&&token===stopToken;n--){$('#phase').firstChild.textContent=translations[language][phase];$('#countdown').textContent=`${n}s · ${translations[language].cycle} ${c}/${cycles}`;await sleep(1000)}}}
+if(token===stopToken){$('#wave').className='wave';$('#phase').firstChild.textContent=translations[language].done;$('#countdown').textContent='';$('#startBreath').disabled=false}}
+function stopBreathing(){stopToken++;$('#wave').className='wave';$('#phase').firstChild.textContent=translations[language].ready;$('#countdown').textContent=translations[language].begin;$('#startBreath').disabled=false}
+$('#startBreath').onclick=startBreathing;$('#stopBreath').onclick=stopBreathing;
+function seconds(s){if(!s)return 0;let p=s.split(':').map(Number);return p[0]*60+p[1]}
+function fmt(s){return s?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'—'}
+function renderLog(){log.sort((a,b)=>b.date.localeCompare(a.date));$('#totalDives').textContent=log.length;let depths=log.map(x=>+x.depth).filter(x=>x>0),times=log.map(x=>seconds(x.time)).filter(x=>x>0);$('#maxDepth').textContent=depths.length?Math.max(...depths).toFixed(1):'—';$('#longestHold').textContent=times.length?fmt(Math.max(...times)):'—';let host=$('#logEntries');if(!log.length){host.innerHTML='<div class="empty">'+(language==='en'?'Your logbook is waiting for its first memory.':'Tu bitácora espera su primer recuerdo.')+'</div>';return}
+host.innerHTML='<table><thead><tr><th>Date</th><th>Spot</th><th>Depth</th><th>Time</th><th>Type</th><th></th></tr></thead><tbody>'+log.map((x,i)=>`<tr><td>${esc(x.date)}</td><td>${esc(x.spot)}</td><td>${x.depth?esc(x.depth)+' m':'—'}</td><td>${esc(x.time||'—')}</td><td>${esc(x.discipline)}</td><td><button class="action-link" data-del="${i}" aria-label="Delete entry">×</button></td></tr>`).join('')+'</tbody></table><div class="note" style="margin-top:12px">'+(language==='en'?'Select an entry to read its notes.':'Selecciona un registro para leer sus notas.')+'</div><div id="noteDetail"></div>';
+$$('[data-del]').forEach(b=>b.onclick=()=>{if(confirm(language==='en'?'Delete this log entry?':'¿Eliminar este registro?')){log.splice(+b.dataset.del,1);saveLog()}});$$('#logEntries tbody tr').forEach((tr,i)=>tr.onclick=e=>{if(e.target.closest('button'))return;$('#noteDetail').textContent=log[i].notes||''})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveLog(){localStorage.setItem('fwts_log',JSON.stringify(log));renderLog()}
+$('#logForm').onsubmit=e=>{e.preventDefault();log.push({date:$('#dDate').value,spot:$('#dSpot').value.trim(),depth:$('#dDepth').value,time:$('#dTime').value.trim(),discipline:$('#dDiscipline').value,notes:$('#dNotes').value.trim()});saveLog();e.target.reset()};
+$('#dDate').value=new Date().toISOString().slice(0,10);
+$('#exportCsv').onclick=()=>{if(!log.length){alert(language==='en'?'There are no entries to export yet.':'Todavía no hay registros para exportar.');return}let cols=['Date','Spot','Depth_m','Time','Discipline','Notes'];let lines=[cols,...log.map(x=>[x.date,x.spot,x.depth,x.time,x.discipline,x.notes])].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','));let blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='free-with-the-sea-logbook.csv';a.click();URL.revokeObjectURL(url)};
+function renderDescription(){let id=$('.view.active')?.id||'breath',old=$('#customDescription');if(old)old.remove();let txt=descriptions[id]||descriptions.global;if(txt){let p=document.createElement('p');p.id='customDescription';p.className='desc';p.textContent=txt;$('.view.active').appendChild(p)}}
+$('#adminOpen').onclick=()=>{$('#adminModal').classList.add('open');loadAdmin()};$('#adminClose').onclick=()=>$('#adminModal').classList.remove('open');$('#adminModal').onclick=e=>{if(e.target===$('#adminModal'))$('#adminModal').classList.remove('open')};
+function loadAdmin(){let key=$('#adminSection').value;$('#adminText').value=descriptions[key]||''}
+$('#adminSection').onchange=loadAdmin;$('#adminSave').onclick=()=>{let key=$('#adminSection').value,val=$('#adminText').value.trim();if(val)descriptions[key]=val;else delete descriptions[key];localStorage.setItem('fwts_descriptions',JSON.stringify(descriptions));renderDescription();$('#adminModal').classList.remove('open')};
+
+renderLog();renderDescription();
+</script>
+</body>
+</html>
